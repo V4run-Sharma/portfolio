@@ -1,0 +1,22 @@
+components/home-hero.tsx
+  s_ee9ea5b98c5fe2::t_9b37164bf2c183 30
+  s_ee9ea5b98c5fe2::t_20537add21dd9e 20,22-26,28-29
+  s_ee9ea5b98c5fe2::t_834f84a661c087 21,27
+  s_ee9ea5b98c5fe2::t_1f5a75a2bd9054 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "5f578c84f87e0d4ad725e28c498b274044317271",
+  "prompts": {},
+  "sessions": {
+    "s_ee9ea5b98c5fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a28ea8e-3b22-461c-ba89-1367e8ed279f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
