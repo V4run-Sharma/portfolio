@@ -29,7 +29,7 @@ export default function Header() {
           href="/"
           className="text-sm font-semibold tracking-tight"
           aria-label="Varun Sharma, home">
-          Varun Sharma
+          VS
         </Link>
 
         <nav className="hidden sm:block">

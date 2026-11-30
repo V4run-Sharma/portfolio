@@ -18,7 +18,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 export const metadata: Metadata = {
   title: {
     default: "Varun Sharma | Portfolio",
-    template: "%s | Varun Sharma",
+    template: "Varun Sharma | %s",
   },
   description:
     "Varun Sharma, Software Development Engineer focused on Backend and Full-Stack systems",
