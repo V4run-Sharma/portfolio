@@ -1,0 +1,20 @@
+app/icon.svg
+  s_ee9ea5b98c5fe2::t_9ce82532608f7e 1-4
+  s_ee9ea5b98c5fe2::t_ac2d2318a12a96 5-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c40ef2590ae90eb09d2d6e6bdfa65a5b464cfc34",
+  "prompts": {},
+  "sessions": {
+    "s_ee9ea5b98c5fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a28ea8e-3b22-461c-ba89-1367e8ed279f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
