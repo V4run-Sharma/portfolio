@@ -10,7 +10,6 @@ export default function ExperiencePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Experience"
         title="Where I've worked."
         description="Backend and full-stack work across three domains: Shipping, Point of Sale and B2B."
       />
