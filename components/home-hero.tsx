@@ -16,15 +16,18 @@ const HomeHero = () => (
     {/* Mobile only: the photo sits above the intro (on larger screens it lives in the Experience card). */}
     <div
       style={d(0)}
-      className="animate-fade-up relative mb-6 h-64 w-full overflow-hidden rounded-[2rem] sm:hidden">
-      <Image
-        src={me}
-        priority
-        alt="Varun Sharma"
-        sizes="100vw"
-        className="size-full translate-x-10 translate-y-10 rotate-6 scale-[1.25] object-cover object-[50%_95%]"
-      />
-      <p className="absolute left-6 top-4 flex flex-col text-left text-6xl font-bold leading-[0.95] tracking-tight">
+      className="animate-fade-up relative mx-auto mb-6 aspect-16/10 w-full max-w-md overflow-hidden rounded-[2rem] @container sm:hidden">
+      {/* Oversized and tilted: it always extends past the frame, so the tilt never leaves empty corners. */}
+      <div className="absolute -inset-x-[10%] -inset-y-[12%] translate-x-3 rotate-6">
+        <Image
+          src={me}
+          priority
+          alt="Varun Sharma"
+          sizes="130vw"
+          className="size-full translate-x-10 translate-y-10 scale-125 object-cover object-[50%_85%]"
+        />
+      </div>
+      <p className="absolute left-[7cqw] top-[4cqw] flex flex-col text-left text-[15cqw] font-bold leading-[0.95] tracking-tight">
         <span className="text-black">Varun</span>
         <span className="text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.4)]">Sharma</span>
       </p>
