@@ -1,0 +1,38 @@
+app/page.tsx
+  s_ee9ea5b98c5fe2::t_c6a672eaf0e5fc 2
+  s_ee9ea5b98c5fe2::t_4c339e74604c37 8
+components/home-explore.tsx
+  s_ee9ea5b98c5fe2::t_094b8012649bef 54-57,59-60
+  s_ee9ea5b98c5fe2::t_c6a672eaf0e5fc 40-47,50-51,63,65-66,68-75,77-78,80-99
+  s_ee9ea5b98c5fe2::t_26ed03efc4d923 53,58
+  s_ee9ea5b98c5fe2::t_4c339e74604c37 1,5,17,48-49,52,61-62,79
+  s_ee9ea5b98c5fe2::t_aee952e5e52aaf 14
+app/globals.css
+  s_ee9ea5b98c5fe2::t_4c339e74604c37 210-212
+  s_ee9ea5b98c5fe2::t_27bb50c429db97 184-208
+  s_ee9ea5b98c5fe2::t_b52808b210e450 209,213
+components/home-hero.tsx
+  s_ee9ea5b98c5fe2::t_a61147e8061d0d 27
+  s_ee9ea5b98c5fe2::t_27bb50c429db97 66,68-81
+  s_ee9ea5b98c5fe2::t_26ed03efc4d923 16,24
+  s_ee9ea5b98c5fe2::t_d31ac68b721083 30,32
+  s_ee9ea5b98c5fe2::t_eaab2c8d1393fb 28-29
+  s_ee9ea5b98c5fe2::t_04f76c430bc619 25
+  s_ee9ea5b98c5fe2::t_b6e967ab20befe 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "30e60f5e58e1311526e602da302c9aa8de1ef8eb",
+  "prompts": {},
+  "sessions": {
+    "s_ee9ea5b98c5fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a28ea8e-3b22-461c-ba89-1367e8ed279f",
+        "model": "unknown"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
