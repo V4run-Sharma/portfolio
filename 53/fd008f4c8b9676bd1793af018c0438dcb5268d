@@ -1,0 +1,21 @@
+package.json
+  s_ee9ea5b98c5fe2::t_4a6b3746980de2 39-41
+package-lock.json
+  s_ee9ea5b98c5fe2::t_ad095be7e86897 38-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "53fd008f4c8b9676bd1793af018c0438dcb5268d",
+  "prompts": {},
+  "sessions": {
+    "s_ee9ea5b98c5fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a28ea8e-3b22-461c-ba89-1367e8ed279f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
