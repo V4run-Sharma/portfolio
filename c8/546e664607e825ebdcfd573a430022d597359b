@@ -1,0 +1,19 @@
+actions/send-email.ts
+  s_ee9ea5b98c5fe2::t_0ec0916a275abf 12,43,51,53,56-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c8546e664607e825ebdcfd573a430022d597359b",
+  "prompts": {},
+  "sessions": {
+    "s_ee9ea5b98c5fe2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1a28ea8e-3b22-461c-ba89-1367e8ed279f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
