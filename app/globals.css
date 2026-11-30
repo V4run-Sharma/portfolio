@@ -181,3 +181,33 @@ h3 {
     animation: none;
   }
 }
+
+/* Conveyor-belt marquee: two identical lists, track slides by half its width. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Photo inside the featured card: fades into the card on its left and bottom. */
+.card-photo-mask {
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}

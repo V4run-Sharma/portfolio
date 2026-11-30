@@ -13,19 +13,23 @@ const d = (delay: number) => ({ "--d": `${delay}s` }) as React.CSSProperties;
 
 const HomeHero = () => (
   <section className="flex flex-col items-center pt-2 text-center sm:pt-4">
+    {/* Mobile only: the photo sits above the intro (on larger screens it lives in the Experience card). */}
     <div
       style={d(0)}
-      className="animate-fade-up size-20 overflow-hidden rounded-full shadow-lg ring-1 ring-border">
+      className="animate-fade-up relative mb-6 h-64 w-full overflow-hidden rounded-[2rem] sm:hidden">
       <Image
         src={me}
-        width={300}
-        height={300}
         priority
         alt="Varun Sharma"
-        className="size-full object-cover"
+        sizes="100vw"
+        className="size-full translate-x-10 translate-y-10 rotate-6 scale-[1.25] object-cover object-[50%_95%]"
       />
+      <p className="absolute left-6 top-4 flex flex-col text-left text-6xl font-bold leading-[0.95] tracking-tight">
+        <span className="text-black">Varun</span>
+        <span className="text-white [text-shadow:0_2px_16px_rgb(0_0_0/0.4)]">Sharma</span>
+      </p>
     </div>
-    <p style={d(0.08)} className="animate-fade-up mt-4 text-base font-semibold text-brand sm:text-lg">
+    <p style={d(0.08)} className="animate-fade-up mt-4 hidden text-base font-semibold text-brand sm:block sm:text-lg">
       Varun Sharma
     </p>
     <h1
@@ -59,13 +63,22 @@ const HomeHero = () => (
         <ChevronRight className="size-4 transition group-hover:translate-x-0.5" />
       </a>
     </div>
-    <ul
+    <div
       style={d(0.38)}
-      className="animate-fade-up mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
-      {stack.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
-    </ul>
+      className="animate-fade-up marquee-mask mt-6 w-full max-w-lg overflow-hidden text-sm text-muted-foreground">
+      <div className="animate-marquee flex w-max">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex shrink-0 gap-x-8 pr-8 whitespace-nowrap">
+            {stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   </section>
 );
 
