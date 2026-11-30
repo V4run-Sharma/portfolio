@@ -1,70 +1,81 @@
 "use client";
 
-import React from "react";
-
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Command } from "lucide-react";
 
-import { motion } from "framer-motion";
-
-import clsx from "clsx";
 import { links } from "@/lib/data";
-import { useActiveSectionContext } from "@/contexts/active-section-context";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import ThemeToggle from "@/components/theme-toggle";
+import MobileMenu from "@/components/mobile-menu";
+import { OPEN_PALETTE_EVENT } from "@/components/command-palette";
 
 export default function Header() {
-  const { activeSection, setActiveSection, setTimeOfLastClick } =
-    useActiveSectionContext();
+  const pathname = usePathname();
+  const active = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="z-999 hidden sm:block relative">
-      <motion.div
-        className="fixed top-0 left-1/2 h-18 w-full rounded-none border-2 border-white border-opacity-40 bg-gray-50 bg-opacity-80 shadow-lg shadow-black/3 backdrop-blur-[0.5rem] sm:top-6 sm:h-13 sm:w-185 sm:rounded-full darkbg-gray-950 darkborder-black/40 darkbg-opacity-75"
-        initial={{ y: -100, x: "-50%", opacity: 0 }}
-        animate={{ y: 0, x: "-50%", opacity: 1 }}></motion.div>
-      <nav className="flex fixed top-[0.15rem] left-1/2 h-12 -translate-x-1/2 py-2 sm:top-[1.7rem] sm:h-[initial] sm:py-0">
-        <ul className="flex flex-wrap items-center justify-center gap-y-1 text-[0.9rem] font-medium text-gray-500 sm:w-3xl sm:flex-nowrap sm:gap-5">
-          {links.map((link) => (
-            <motion.li
-              className="h-3/4 flex items-center justify-center relative"
-              key={link.hash}
-              initial={{ y: -100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}>
-              <Link
-                className={clsx(
-                  "flex w-full items-center justify-center px-3 py-3 hover:text-gray-950 transition darktext-gray-500 darkhover:text-gray-300",
-                  {
-                    "text-gray-950 font-semibold darktext-gray-50":
-                      activeSection === link.name,
+    <header className="glass fixed inset-x-0 top-0 z-50 border-b border-border/60">
+      <div className="mx-auto grid h-12 max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
+        <Link
+          scroll={false}
+          href="/"
+          className="text-sm font-semibold tracking-tight"
+          aria-label="Varun Sharma, home">
+          Varun Sharma
+        </Link>
+
+        <nav className="hidden sm:block">
+          <ul className="flex items-center gap-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+          scroll={false}
+                  href={link.href}
+                  aria-current={active(link.href) ? "page" : undefined}
+                  className={cn(
+                    "flex h-12 items-center px-5 text-sm transition-colors hover:text-foreground",
+                    active(link.href)
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground"
+                  )}>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <span className="sm:hidden" />
+
+        <div className="flex items-center justify-end gap-0.5">
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="hidden sm:inline-flex"
+                  aria-label="Open command palette"
+                  onClick={() =>
+                    window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))
                   }
-                )}
-                href={link.hash}
-                onClick={() => {
-                  setActiveSection(link.name);
-                  setTimeOfLastClick(Date.now());
-                }}>
-                {link.name}
-                {link.name === activeSection && (
-                  <motion.span
-                    className={`bg-gray-300 bg-opacity-80 rounded-full absolute inset-0 -z-10 darkbg-gray-50`}
-                    layoutId="activeSection"
-                    transition={{
-                      type: "spring",
-                      stiffness: 380,
-                      damping: 30,
-                    }}></motion.span>
-                )}
-              </Link>
-            </motion.li>
-          ))}
-          <motion.li
-            className="h-3/4 flex items-center justify-center relative"
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-          >
-            <ThemeToggle />
-          </motion.li>
-        </ul>
-      </nav>
+                />
+              }>
+              <Command />
+            </TooltipTrigger>
+            <TooltipContent>Search · ⌘K</TooltipContent>
+          </Tooltip>
+          <ThemeToggle />
+          <MobileMenu />
+        </div>
+      </div>
     </header>
   );
 }

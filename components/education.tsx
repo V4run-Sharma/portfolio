@@ -1,34 +1,34 @@
-"use client";
-
-import React from "react";
 
 import { education } from "@/lib/data";
 
-import EducationCard from "./education-card";
-import { useSectionInView } from "@/lib/hooks";
-
-const Education = () => {
-  const { ref } = useSectionInView("Education", 1);
-
-  return (
-    <section ref={ref} id="education" className="scroll-mt-28">
-      <div className="flex flex-col gap-y-4 sm:gap-y-8">
-        <h1 className="sm:text-2xl text-xl font-bold text-center">Education</h1>
-        <div className="flex flex-col gap-y-4 sm:gap-y-6">
-          {education.map((edu, index) => (
-            <React.Fragment key={index}>
-              <EducationCard
-                degree={edu.degree}
-                college={edu.college}
-                location={edu.location}
-                date={edu.date}
-              />
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Education = () => (
+  <section className="mt-20 sm:mt-28">
+    <h2 className="mb-8 text-center text-3xl font-semibold tracking-tight sm:mb-12 sm:text-5xl">
+      Education
+    </h2>
+    <div className="grid gap-5 sm:grid-cols-2">
+      {education.map((edu, i) => (
+        <article
+          key={edu.degree}
+          style={{ "--d": `${0.3 + i * 0.1}s` } as React.CSSProperties}
+          className="animate-fade-up flex flex-col justify-between rounded-[2rem] bg-card p-8 sm:p-10">
+          <div>
+            <p className="text-sm font-semibold text-muted-foreground sm:text-base">
+              {edu.date}
+            </p>
+            <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+              {edu.degree}
+            </h3>
+          </div>
+          <p className="mt-6 text-base text-muted-foreground">
+            {edu.college}
+            <br />
+            {edu.location}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Education;

@@ -1,42 +1,24 @@
 import React from "react";
-import GharHero from "@/public/GharHero.webp";
-import ViscordChat from "@/public/ViscordChat.webp";
+import Image from "next/image";
 
-const quinbayIcon = React.createElement("img", {
-  src: "/quinbay_logo.jpeg",
+import quinbayLogo from "@/public/quinbay-logo.webp";
+import tiketLogoLight from "@/public/tiket-logo-light.webp";
+import tiketLogoDark from "@/public/tiket-logo-dark.webp";
+
+const quinbayIcon = React.createElement(Image, {
+  src: quinbayLogo,
   alt: "Quinbay Technologies logo",
-  className: "h-full w-full rounded-full object-cover p-1 bg-white",
+  width: 48,
+  height: 48,
+  className: "h-full w-full object-contain bg-white",
 });
 
 export const links = [
-  {
-    name: "Home",
-    hash: "#home",
-  },
-  {
-    name: "About",
-    hash: "#about",
-  },
-  {
-    name: "Experience",
-    hash: "#experience",
-  },
-  {
-    name: "Projects",
-    hash: "#projects",
-  },
-  {
-    name: "Skills",
-    hash: "#skills",
-  },
-  {
-    name: "Education",
-    hash: "#education",
-  },
-  {
-    name: "Contact",
-    hash: "#contact",
-  },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Experience", href: "/experience" },
+  { name: "Projects", href: "/projects" },
+  { name: "Contact", href: "/contact" },
 ] as const;
 
 export const education = [
@@ -57,92 +39,123 @@ export const education = [
 export const experiencesData = [
   {
     title: "SOFTWARE DEVELOPMENT ENGINEER",
-    company: "Quinbay Technologies",
+    company: "Tiket International Network",
+    product: "blibli.com",
+    productHref: "https://www.blibli.com/",
+    logo: {
+      light: tiketLogoLight,
+      dark: tiketLogoDark,
+      alt: "tiket.com logo",
+    },
+    note: "Same team since Jan 2026; my employer changed from Quinbay to Tiket in Feb 2026, when Tiket acquired Quinbay.",
     location: "Bengaluru, Karnataka (On-site)",
-    highlights: [
-      "Designed and implemented a Kafka-driven MongoDB cleanup pipeline, deleting data for ~95,000 sellers and reclaiming ~120 GB of storage.",
-      "Optimized high-volume batch deletion workflows, reducing service impact and improving processing efficiency by ~40%.",
-      "Improved backend reliability by implementing failure handling and retry mechanisms for asynchronous jobs, reducing manual intervention by ~30%.",
-      "Designed resilient API contracts for complex payment flows (QRIS, Installments), improving error handling and data consistency.",
-      "Implemented feature flags and persistence logic to enable safer rollouts and A/B testing for registration flows.",
+    date: "Feb 2026 - Present",
+    icon: null,
+    teams: [
+      {
+        name: "Shipping platform",
+        link: { label: "Blibli operations", href: "https://about.blibli.com/en/business/our-operation" },
+        date: "Jan 2026 - Present",
+        stack: ["Spring Boot", "Kafka", "MongoDB", "Vue.js"],
+        highlights: [
+          "Designed and implemented a Kafka-driven MongoDB cleanup pipeline, deleting data for ~95,000 sellers and reclaiming ~120 GB of storage.",
+          "Optimized high-volume batch deletion workflows, reducing service impact and improving processing efficiency by ~40%.",
+          "Improved backend reliability by implementing failure handling and retry mechanisms for asynchronous jobs, reducing manual intervention by ~30%.",
+          "Rebuilt the seller shipping-settings experience end to end (APIs and UI): courier and delivery options configurable per store and per product, SKU-level inclusion/exclusion rules, and a full change history, with existing data migrated without disrupting live orders.",
+          "Fixed a delivery-estimate bug where serviceability buffers ignored the destination province, and added automated regression tests; the owning service now handles ~27 req/s in production at a 0% error rate.",
+          "Fixed null-pointer defects across 5 microservices and coordinated regression testing with dependent teams; also resolved 6 UI and data-integrity bugs in a seller promotion flow during a bug-bash.",
+          "Upgraded services to Spring Boot 4 and Java 25 to patch known security vulnerabilities, and moved hardcoded secrets into a secrets manager.",
+          "Built AI-assisted workflows for PR review, integration-test generation and automation scripting, supported peak sales events (Ramadan, 11.11) and production releases.",
+        ],
+      },
     ],
+  },
+  {
+    title: "SOFTWARE DEVELOPMENT ENGINEER",
+    company: "Quinbay Technologies",
+    product: "blibli.com",
+    productHref: "https://www.blibli.com/",
+    note: null,
+    location: "Bengaluru, Karnataka (On-site)",
+    date: "Mar 2025 - Feb 2026",
     icon: quinbayIcon,
-    date: "Mar 2025 - Present",
+    teams: [
+      {
+        name: "Point of sale (PoS)",
+        link: { label: "Blibli PoS operations", href: "https://blibli.onelink.me/GNtk/5b2g8cxk" },
+        date: "Mar 2025 - Jan 2026",
+        stack: ["Android", "Jetpack Compose", "Spring Boot"],
+        highlights: [
+          "Designed resilient API contracts for complex payment flows (QRIS, Installments), improving error handling and data consistency.",
+          "Implemented feature flags and persistence logic to enable safer rollouts and A/B testing for registration flows.",
+          "Built features in the native Android point-of-sale app (Jetpack Compose), including warehouse delivery, pre-orders for unregistered customers, and receipt emails autofilled for registered customers.",
+          "Owned release quality for the app: regression and automation suites, rollout support across multiple releases, and code walkthroughs for new team members.",
+        ],
+      },
+    ],
   },
   {
     title: "SOFTWARE DEVELOPMENT ENGINEER INTERN",
     company: "Quinbay Technologies",
+    product: "blibli.com",
+    productHref: "https://www.blibli.com/",
+    note: null,
     location: "Bengaluru, Karnataka (On-site)",
-    highlights: [
-      "Assisted in upgrading 3 microservices to Java 21 and Spring Boot 3, reducing Jenkins CI/CD build times by 65% and improving deployment efficiency by 30%.",
-      "Resolved 5+ critical issues across APIs and UI, ensuring accurate data flow and enhancing system stability.",
-      "Delivered 3+ new features and fixed UI inconsistencies using Vue.js 3 to streamline the user experience.",
-      "Collaborated with 3+ cross-functional teams to standardize code practices and drive root cause analysis for recurring issues.",
-    ],
-    icon: quinbayIcon,
     date: "Aug 2024 - Mar 2025",
-  },
-] as const;
-
-export const projectsData = [
-  {
-    title: "Spring Boot Correlation ID Starter",
-    description:
-      "Published a production-ready Spring Boot starter to Maven Central for end-to-end request tracing with correlation IDs, MDC enrichment, HTTP client propagation, and async context propagation.",
-    tags: [
-      "Java",
-      "Spring Boot",
-      "Maven Central",
-      "WebClient",
-      "RestTemplate",
-      "MDC",
+    icon: quinbayIcon,
+    teams: [
+      {
+        name: "Point of sale (PoS)",
+        link: { label: "Blibli PoS operations", href: "https://blibli.onelink.me/GNtk/5b2g8cxk" },
+        date: "Dec 2024 - Mar 2025",
+        stack: ["Android", "Jetpack Compose"],
+        highlights: [
+          "Resolved 5+ critical issues across APIs and UI, ensuring accurate data flow and enhancing system stability.",
+        ],
+      },
+      {
+        name: "B2B",
+        link: { label: "Blibli Business", href: "https://business.blibli.com/" },
+        date: "Aug 2024 - Dec 2024",
+        stack: ["Spring Boot", "Vue.js"],
+        highlights: [
+          "Assisted in upgrading 3 microservices to Java 21 and Spring Boot 3, reducing Jenkins CI/CD build times by 65% and improving deployment efficiency by 30%.",
+          "Delivered 3+ new features and fixed UI inconsistencies using Vue.js 3 to streamline the user experience.",
+          "Collaborated with 3+ cross-functional teams to standardize code practices and drive root cause analysis for recurring issues.",
+        ],
+      },
     ],
-    imageUrl: undefined,
-    gitRepo: "https://github.com/V4run-Sharma/spring-boot-starter-correlation-id",
-    live: "https://central.sonatype.com/artifact/io.github.v4run-sharma/spring-boot-starter-correlation-id",
-  },
-  {
-    title: "Viscord",
-    description:
-      "Engineered communication pathways for voice, video, and text communities, reducing API call times by ~20% and increasing user engagement by 10% with Clerk auth, moderation tools, and robust real-time collaboration.",
-    tags: ["Next.js", "Tailwind CSS", "ShadCN", "LiveKit", "Socket.io", "Clerk"],
-    imageUrl: ViscordChat,
-    gitRepo: "https://github.com/V4run-Sharma/viscord",
-    live: "https://viscord.up.railway.app/",
-  },
-  {
-    title: "Ghar",
-    description:
-      "Built a real estate platform with advanced search and responsive UX, improving page load times by 40% and reducing bounce rate by 15% while scaling backend operations with Node.js, Express.js, MongoDB, and Firebase.",
-    tags: [
-      "React",
-      "Tailwind CSS",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Firebase",
-    ],
-    imageUrl: GharHero,
-    gitRepo: "https://github.com/V4run-Sharma/ghar",
-    live: "https://gharrealestate.onrender.com/",
   },
 ] as const;
 
 export const skillsData = [
   "Java",
   "Kotlin",
-  "HTML/CSS",
   "JavaScript",
   "MySQL",
   "PostgreSQL",
   "Spring Boot",
   "Kafka",
   "Redis",
-  "Jetpack Compose",
-  "Vue.js",
-  "React.js",
-  "Node.js",
   "MongoDB",
-  "Tailwind CSS",
-  "SCSS",
 ] as const;
+
+export const email = "sharmavarun.1912@gmail.com";
+
+export const socials = [
+  {
+    name: "LinkedIn",
+    href: "https://linkedin.com/in/varunsharmao2",
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/V4run-Sharma",
+  },
+  {
+    name: "X",
+    href: "https://twitter.com/V4runSharma",
+  },
+] as const;
+
+// Redirects to the current resume (see next.config.mjs).
+export const resumeUrl = "/resume";

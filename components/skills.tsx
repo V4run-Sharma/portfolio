@@ -1,58 +1,20 @@
-"use client";
-
-import React from "react";
-
-import { motion } from "framer-motion";
-
 import { skillsData } from "@/lib/data";
-import { useSectionInView } from "@/lib/hooks";
 
-const fadeInAnimationVariants = {
-  initial: { opacity: 0 },
-  animate: (index: number) => ({
-    opacity: 1,
-    transition: { delay: index * 0.025 },
-  }),
-};
-
-const Skills = () => {
-  const { ref } = useSectionInView("Skills", 1);
-
-  return (
-    <section ref={ref} id="skills" className="scroll-mt-28 sm:scroll-mt-56">
-      <div className="sm:flex flex-col max-w-xl gap-y-4 sm:gap-y-8 hidden">
-        <h1 className="sm:text-2xl text-xl font-bold text-center">Skills</h1>
-        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-4">
-          {skillsData?.map((skill, index) => (
-            <motion.div
-              key={index}
-              variants={fadeInAnimationVariants}
-              initial="initial"
-              whileInView="animate"
-              custom={index}
-              // viewport={{
-              //   once: true,
-              // }}
-              className="bg-gray-700 sm:px-4 px-3 sm:py-2 py-1 sm:text-sm text-xs uppercase tracking-wider text-white rounded-full darktext-white/70 hover:bg-gray-950 transition">
-              {skill}
-            </motion.div>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-col max-w-xl gap-y-4 sm:gap-y-8 sm:hidden">
-        <h1 className="sm:text-2xl text-xl font-bold text-center">Skills</h1>
-        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-4">
-          {skillsData?.map((skill, index) => (
-            <div
-              key={index}
-              className="bg-gray-700 sm:px-4 px-3 sm:py-2 py-1 sm:text-sm text-xs uppercase tracking-wider text-white rounded-full darktext-white/70 hover:bg-gray-950 transition">
-              {skill}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Skills = () => (
+  <section className="mt-16 rounded-[2rem] bg-card p-8 text-center sm:mt-24 sm:p-14">
+    <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">
+      The toolbox.
+    </h2>
+    <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5 sm:gap-3">
+      {skillsData.map((skill) => (
+        <li
+          key={skill}
+          className="rounded-full bg-background px-4 py-2 text-sm font-medium ring-1 ring-border sm:text-base">
+          {skill}
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default Skills;

@@ -1,35 +1,36 @@
-"use client";
+import Link from "next/link";
 
-import React from "react";
-import { FaReact } from "react-icons/fa";
-import { SiFramer, SiVercel } from "react-icons/si";
-import { TbBrandNextjs } from "react-icons/tb";
+import { email, links, socials } from "@/lib/data";
 
-const Footer = () => {
-  return (
-    <footer className="w-screen py-4 sm:px-4 mt-16 flex flex-col justify-center items-center">
-      <div className="w-full h-0.5 bg-linear-to-r from-[#c6d4ff] to-[#a8ffe3] mb-4"></div>
-      <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 sm:px-16">
-        <small className="font-semibold">
-          &copy; Varun Sharma. All Rights Reserved.
-        </small>
-        <div className="flex gap-x-4 justify-center items-center">
-          <a href="https://react.dev" target="_blank">
-            <FaReact className="text-2xl text-blue-500" />
+const Footer = () => (
+  <footer className="border-t bg-card">
+    <div className="mx-auto max-w-5xl px-5 py-8 text-xs text-muted-foreground sm:px-8">
+      <div className="flex flex-wrap gap-x-8 gap-y-2 border-b pb-6">
+        {links.map((l) => (
+          <Link scroll={false} key={l.href} href={l.href} className="hover:text-foreground">
+            {l.name}
+          </Link>
+        ))}
+        {socials.map((s) => (
+          <a
+            key={s.name}
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground">
+            {s.name}
           </a>
-          <a href="https://www.framer.com/motion/" target="_blank">
-            <SiFramer className="text-2xl text-black" />
-          </a>
-          <a href="https://nextjs.org" target="_blank">
-            <TbBrandNextjs className="text-2xl text-black" />
-          </a>
-          <a href="https://vercel.com" target="_blank">
-            <SiVercel className="text-2xl text-black" />
-          </a>
-        </div>
+        ))}
+        <a href={`mailto:${email}`} className="hover:text-foreground">
+          Email
+        </a>
       </div>
-    </footer>
-  );
-};
+      <p className="pt-6">
+        Copyright &copy; {new Date().getFullYear()} Varun Sharma. All rights
+        reserved.
+      </p>
+    </div>
+  </footer>
+);
 
 export default Footer;

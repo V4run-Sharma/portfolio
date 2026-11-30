@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import Header from "@/components/header";
-import MobileMenu from "@/components/mobile-menu";
-import ActiveSectionContextProvider from "@/contexts/active-section-context";
+import Footer from "@/components/footer";
+import Providers from "@/components/providers";
+import ScrollCue from "@/components/scroll-cue";
+import ScrollReset from "@/components/scroll-reset";
+import { cn } from "@/lib/utils";
 
 import "./globals.css";
-import Footer from "@/components/footer";
-import ScrollToTop from "@/components/scroll-to-top";
 
-const inter = Inter({ subsets: ["latin"] });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata: Metadata = {
-  title: "Varun | Portfolio",
+  title: {
+    default: "Varun Sharma | Portfolio",
+    template: "%s | Varun Sharma",
+  },
   description:
     "Varun Sharma, Software Development Engineer focused on Backend and Full-Stack systems",
 };
@@ -26,18 +30,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth!">
-      <body className={`${inter.className} bg-gray-50 text-gray-950 relative`}>
-        <div className="theme-blob-a bg-[#c6d4ff] blur-[15rem] fixed -z-10 rounded-full w-120 h-120 md:w-160 md:h-160 md:-top-32 -top-16 sm:-left-32 xl:left-32 md:-left-32 -left-48"></div>
-        <div className="theme-blob-b bg-[#a8ffe3] blur-[15rem] fixed -z-10 rounded-full w-120 h-120 md:w-160 md:h-160 md:-top-32 -bottom-16 sm:-right-32 xl:-right-32 md:-right-32 -right-48"></div>
-
-        <ActiveSectionContextProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn("font-sans", geist.variable)}>
+      <body className="relative flex min-h-screen flex-col bg-background text-foreground antialiased">
+        <Providers>
           <Header />
-          <MobileMenu />
-          {children}
-          <ScrollToTop />
+          <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-20 pb-20 sm:px-8 sm:pt-24">
+            {children}
+          </main>
           <Footer />
-        </ActiveSectionContextProvider>
+          <ScrollCue />
+          <ScrollReset />
+        </Providers>
         <Analytics />
         <SpeedInsights />
       </body>
