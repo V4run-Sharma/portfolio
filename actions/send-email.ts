@@ -9,7 +9,7 @@ let lastMessageSentTime: number | null = null;
 
 const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("senderEmail");
-  const subject = senderEmail + "___" + formData.get("subject");
+  const subject = formData.get("subject");
   const message = formData.get("message");
   const currentTime = Date.now();
 
@@ -40,7 +40,7 @@ const sendEmail = async (formData: FormData) => {
     currentTime - lastMessageSentTime < 10 * 60 * 1000
   ) {
     return {
-      error: "Please wait for 5 minutes before sending another message.",
+      error: "Please wait 10 minutes before sending another message.",
     };
   }
 
@@ -48,12 +48,14 @@ const sendEmail = async (formData: FormData) => {
     const res = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: "sharmavarun.1912@gmail.com",
-      subject: subject,
+      subject: `Portfolio: ${subject}`,
       replyTo: senderEmail,
-      text: message,
+      text: `New message from your portfolio contact form.\n\nFrom: ${senderEmail}\nSubject: ${subject}\n\n${message}\n\n---\nReply to this email to respond to the sender.`,
     });
 
-    console.log(res);
+    if (res.error) {
+      return { error: res.error.message };
+    }
 
     lastMessageSentTime = currentTime;
 
