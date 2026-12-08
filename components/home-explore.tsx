@@ -54,6 +54,7 @@ const Tile = ({ t, i }: { t: (typeof tiles)[number]; i: number }) => (
           <Image
             src={me}
             alt="Varun Sharma"
+            priority
             sizes="(min-width: 640px) 480px, 60vw"
             className="size-full rotate-6 -translate-x-10 translate-y-12 scale-[1.8] object-cover object-bottom"
           />

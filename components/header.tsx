@@ -28,7 +28,7 @@ export default function Header() {
           scroll={false}
           href="/"
           className="text-sm font-semibold tracking-tight"
-          aria-label="Varun Sharma, home">
+          aria-label="VS, Varun Sharma home">
           VS
         </Link>
 
