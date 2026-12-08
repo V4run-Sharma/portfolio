@@ -24,7 +24,7 @@ const HomeHero = () => (
           src={me}
           priority
           alt="Varun Sharma"
-          sizes="130vw"
+          sizes="(min-width: 640px) 1px, 130vw"
           className="size-full translate-x-16 translate-y-10 scale-125 object-cover object-[50%_85%]"
         />
       </div>
