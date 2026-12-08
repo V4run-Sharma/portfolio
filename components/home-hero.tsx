@@ -24,7 +24,7 @@ const HomeHero = () => (
           priority
           alt="Varun Sharma"
           sizes="130vw"
-          className="size-full translate-x-10 translate-y-10 scale-125 object-cover object-[50%_85%]"
+          className="size-full translate-x-16 translate-y-10 scale-125 object-cover object-[50%_85%]"
         />
       </div>
       <p className="absolute left-[7cqw] top-[4cqw] flex flex-col text-left text-[15cqw] font-bold leading-[0.95] tracking-tight">
