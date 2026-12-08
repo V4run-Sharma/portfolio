@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import {ChevronRight} from "lucide-react";
 
-import { projects } from "@/lib/projects";
+import {projects} from "@/lib/projects";
+import React from "react";
 
 const LinkItem = ({
   href,

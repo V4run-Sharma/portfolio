@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import {BriefcaseBusiness, Code, Layers, Mail, Plus} from "lucide-react";
 
 import me from "@/public/me.webp";
-import { cn } from "@/lib/utils";
+import {cn} from "@/lib/utils";
+import React from "react";
 
 const tiles = [
   {
     href: "/experience",
-    eyebrow: "Experience",
+    icon: BriefcaseBusiness,
     title: "Reliable Shipping systems at scale.",
     text: "Logistics, payments and data pipelines for blibli.com.",
     className: "sm:col-span-2 sm:min-h-[26rem] bg-foreground text-background",
@@ -18,20 +19,20 @@ const tiles = [
   },
   {
     href: "/projects",
-    eyebrow: "Projects",
+    icon: Code,
     title: "Things I've built.",
     text: "Open-source Spring Boot starters on Maven Central.",
   },
   {
     href: "/about",
-    eyebrow: "About",
-    title: "Backend first.",
+    icon: Layers,
+    title: "My stack.",
     text: "Background, skills and the tools I reach for.",
   },
   {
     href: "/contact",
-    eyebrow: "Contact",
-    title: "Let's talk.",
+    icon: Mail,
+    title: "Here's how to find me.",
     text: "Have something in mind? I'd love to hear about it.",
     className: "sm:col-span-2",
   },
@@ -40,12 +41,12 @@ const tiles = [
 const Tile = ({ t, i }: { t: (typeof tiles)[number]; i: number }) => (
   <div
     style={{ "--d": `${0.4 + i * 0.08}s` } as React.CSSProperties}
-    className={cn("animate-fade-up", t.className?.includes("col-span-2") && "sm:col-span-2")}>
+    className={cn("animate-fade-up flex", t.className?.includes("col-span-2") && "sm:col-span-2")}>
     <Link
       scroll={false}
       href={t.href}
       className={cn(
-        "group relative flex min-h-64 flex-col justify-between rounded-[2rem] bg-card p-8 transition-transform duration-500 hover:scale-[1.01] sm:min-h-72 sm:p-10",
+        "group relative flex flex-1 min-h-64 flex-col gap-8 rounded-[2rem] bg-card p-8 transition-transform duration-500 hover:scale-[1.01] sm:min-h-72 sm:gap-10 sm:p-10",
         "photo" in t && "overflow-hidden",
         t.className
       )}>
@@ -60,28 +61,20 @@ const Tile = ({ t, i }: { t: (typeof tiles)[number]; i: number }) => (
           />
         </div>
       )}
-      <div className="relative">
-        <p
-          className={cn(
-            "text-sm font-semibold sm:text-base",
-            "dark" in t && t.dark ? "text-background/70" : "text-muted-foreground"
-          )}>
-          {t.eyebrow}
-        </p>
-        <h2 className="mt-2 max-w-md text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
+      <t.icon className="relative size-10 sm:size-11" strokeWidth={1.5} aria-hidden />
+      <div className="relative pb-14">
+        <h2 className="-mt-4 max-w-md text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">
           {t.title}
         </h2>
-        <p className={cn("mt-3 max-w-md text-base sm:text-lg", "muted" in t ? t.muted : "text-muted-foreground")}>
-          {t.text}
-        </p>
+        <p className="mt-4 max-w-sm text-lg leading-snug sm:text-xl">{t.text}</p>
       </div>
       <span
+        aria-hidden
         className={cn(
-          "relative mt-8 inline-flex items-center text-base font-medium",
-          "dark" in t && t.dark ? "text-[#2997ff] dark:text-[#0066cc]" : "text-brand"
+          "absolute bottom-6 right-6 flex size-9 items-center justify-center rounded-full transition group-hover:scale-110 sm:bottom-8 sm:right-8",
+          "dark" in t && t.dark ? "bg-background/90 text-foreground" : "bg-foreground/90 text-background"
         )}>
-        Learn more
-        <ChevronRight className="size-4 transition group-hover:translate-x-0.5" />
+        <Plus className="size-5" strokeWidth={2.5} />
       </span>
     </Link>
   </div>

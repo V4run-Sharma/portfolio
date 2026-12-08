@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Check, Copy, Mail } from "lucide-react";
-import { toast } from "sonner";
+import {useRef, useState} from "react";
+import {Check, Copy, Mail} from "lucide-react";
+import {toast} from "sonner";
 
 import sendEmail from "@/actions/send-email";
-import { email, socials } from "@/lib/data";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import {email, socials} from "@/lib/data";
+import {GithubIcon, LinkedinIcon, XIcon} from "@/components/icons";
+import {cn} from "@/lib/utils";
 
 const socialIcons = {
   LinkedIn: LinkedinIcon,

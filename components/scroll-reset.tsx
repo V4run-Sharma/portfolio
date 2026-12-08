@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import {useEffect} from "react";
+import {usePathname} from "next/navigation";
 
 const DURATION = 500;
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);

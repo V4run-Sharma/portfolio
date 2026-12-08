@@ -1,4 +1,4 @@
-import { skillsData } from "@/lib/data";
+import {skillsData} from "@/lib/data";
 
 const Skills = () => (
   <section className="mt-16 rounded-[2rem] bg-card p-8 text-center sm:mt-24 sm:p-14">

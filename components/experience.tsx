@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import {ArrowUpRight} from "lucide-react";
 
-import { experiencesData } from "@/lib/data";
+import {experiencesData} from "@/lib/data";
+import React from "react";
 
 const titleCase = (s: string) =>
   s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
@@ -19,12 +20,12 @@ const Experience = () => (
               <Image
                 src={exp.logo.light}
                 alt={exp.logo.alt}
-                className="block h-7 w-auto dark:hidden"
+                className="h-7 w-auto dark:hidden"
               />
               <Image
                 src={exp.logo.dark}
                 alt={exp.logo.alt}
-                className="hidden h-7 w-auto dark:block"
+                className="hidden h-7 w-auto"
               />
             </span>
           ) : (

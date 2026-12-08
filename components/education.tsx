@@ -1,5 +1,5 @@
-
-import { education } from "@/lib/data";
+import {education} from "@/lib/data";
+import React from "react";
 
 const Education = () => (
   <section className="mt-20 sm:mt-28">

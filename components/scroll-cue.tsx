@@ -1,8 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import {useSyncExternalStore} from "react";
 
-import { cn } from "@/lib/utils";
+import {cn} from "@/lib/utils";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("scroll", cb, { passive: true });

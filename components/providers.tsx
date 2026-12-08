@@ -1,10 +1,11 @@
 "use client";
 
-import { ThemeProvider } from "next-themes";
+import {ThemeProvider} from "next-themes";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/sonner";
+import {TooltipProvider} from "@/components/ui/tooltip";
+import {Toaster} from "@/components/ui/sonner";
 import CommandPalette from "@/components/command-palette";
+import React from "react";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import {ChevronRight} from "lucide-react";
 
 import me from "@/public/me.webp";
-import { resumeUrl } from "@/lib/data";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import {resumeUrl} from "@/lib/data";
+import {buttonVariants} from "@/components/ui/button";
+import {cn} from "@/lib/utils";
+import React from "react";
 
-const stack = ["Java", "Spring Boot", "Kafka", "Redis", "MongoDB", "React", "Next.js"];
+const stack = ["Java", "Spring Boot", "Microservices", "PostgreSQL", "Kafka", "Redis", "MongoDB"];
 
 const d = (delay: number) => ({ "--d": `${delay}s` }) as React.CSSProperties;
 
@@ -18,7 +19,7 @@ const HomeHero = () => (
       style={d(0)}
       className="animate-fade-up relative mx-auto mb-6 aspect-16/10 w-full max-w-md overflow-hidden rounded-[2rem] @container sm:hidden">
       {/* Oversized and tilted: it always extends past the frame, so the tilt never leaves empty corners. */}
-      <div className="absolute -inset-x-[10%] -inset-y-[12%] translate-x-3 rotate-6">
+      <div className="absolute inset-x-[-10%] inset-y-[-12%] translate-x-3 rotate-6">
         <Image
           src={me}
           priority
@@ -46,7 +47,7 @@ const HomeHero = () => (
       style={d(0.22)}
       className="animate-fade-up mt-4 max-w-2xl text-lg text-muted-foreground text-pretty sm:text-xl sm:leading-snug">
       Software engineer at Tiket International Network, building resilient APIs and
-      full-stack products with Java, Spring Boot and Next.js.
+      backend products with Java and Spring Boot.
     </p>
     <div
       style={d(0.3)}

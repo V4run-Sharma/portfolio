@@ -1,11 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
-import { MoonStar, Sun } from "lucide-react";
+import {useSyncExternalStore} from "react";
+import {useTheme} from "next-themes";
+import {MoonStar, Sun} from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import {Button} from "@/components/ui/button";
+import {cn} from "@/lib/utils";
 
 const subscribe = () => () => {};
 

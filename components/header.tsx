@@ -1,20 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Command } from "lucide-react";
+import {usePathname} from "next/navigation";
+import {Command} from "lucide-react";
 
-import { links } from "@/lib/data";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import {links} from "@/lib/data";
+import {cn} from "@/lib/utils";
+import {Button} from "@/components/ui/button";
+import {Tooltip, TooltipContent, TooltipTrigger,} from "@/components/ui/tooltip";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileMenu from "@/components/mobile-menu";
-import { OPEN_PALETTE_EVENT } from "@/components/command-palette";
+import {OPEN_PALETTE_EVENT} from "@/components/command-palette";
 
 export default function Header() {
   const pathname = usePathname();

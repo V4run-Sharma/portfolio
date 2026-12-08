@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 
 import PageHeader from "@/components/page-header";
 import Contact from "@/components/contact";

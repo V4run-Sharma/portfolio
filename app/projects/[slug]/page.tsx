@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ChevronLeft, ExternalLink } from "lucide-react";
-import { GithubIcon } from "@/components/icons";
+import {notFound} from "next/navigation";
+import {ChevronLeft, ExternalLink} from "lucide-react";
+import {GithubIcon} from "@/components/icons";
 
 import CodeBlock from "@/components/code-block";
-import { buttonVariants } from "@/components/ui/button";
-import { getProject, projects } from "@/lib/projects";
-import { cn } from "@/lib/utils";
+import {buttonVariants} from "@/components/ui/button";
+import {getProject, projects} from "@/lib/projects";
+import {cn} from "@/lib/utils";
+import React from "react";
 
 type Props = { params: Promise<{ slug: string }> };
 

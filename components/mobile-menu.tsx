@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Drawer } from "vaul";
-import { Command, Menu } from "lucide-react";
+import {usePathname} from "next/navigation";
+import {Drawer} from "vaul";
+import {Command, Menu} from "lucide-react";
 
-import { links, socials } from "@/lib/data";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { OPEN_PALETTE_EVENT } from "@/components/command-palette";
+import {links, socials} from "@/lib/data";
+import {cn} from "@/lib/utils";
+import {Button} from "@/components/ui/button";
+import {OPEN_PALETTE_EVENT} from "@/components/command-palette";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);

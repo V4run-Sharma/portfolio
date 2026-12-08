@@ -1,20 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
-import { toast } from "sonner";
-import { GithubIcon, LinkedinIcon, XIcon } from "@/components/icons";
-import {
-  Copy,
-  FileText,
-  Moon,
-  User,
-  Briefcase,
-  FolderGit2,
-  Mail,
-  Home,
-} from "lucide-react";
+import {useCallback, useEffect, useState} from "react";
+import {useRouter} from "next/navigation";
+import {useTheme} from "next-themes";
+import {toast} from "sonner";
+import {GithubIcon, LinkedinIcon, XIcon} from "@/components/icons";
+import {Briefcase, Copy, FileText, FolderGit2, Home, Mail, Moon, User,} from "lucide-react";
 
 import {
   Command as CommandRoot,
@@ -27,7 +18,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { email, links, resumeUrl, socials } from "@/lib/data";
+import {email, links, resumeUrl, socials} from "@/lib/data";
 
 export const OPEN_PALETTE_EVENT = "open-command-palette";
 

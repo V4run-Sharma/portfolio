@@ -1,4 +1,4 @@
-import type { CodeBlock as CodeBlockType } from "@/lib/projects";
+import type {CodeBlock as CodeBlockType} from "@/lib/projects";
 
 const CodeBlock = ({ title, language, code, note }: CodeBlockType) => (
   <figure className="min-w-0">
@@ -9,7 +9,7 @@ const CodeBlock = ({ title, language, code, note }: CodeBlockType) => (
       </span>
       <pre
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl bg-card p-5 pt-9 font-mono text-[13px] leading-relaxed ring-1 ring-border focus-visible:ring-2 focus-visible:ring-ring">
+        className="overflow-x-auto rounded-2xl bg-card p-5 pt-9 font-mono text-[13px] leading-relaxed ring-1 ring-border">
         <code>{code}</code>
       </pre>
     </div>
