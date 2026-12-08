@@ -1,0 +1,94 @@
+components/footer.tsx
+  s_461e3b31e91ca2::t_4b3f9847759702 7-8
+  s_461e3b31e91ca2::t_6943fafea2ada4 3
+components/home-explore.tsx
+  s_461e3b31e91ca2::t_79d62069d472e3 65
+  s_461e3b31e91ca2::t_e239441b47f8fe 44,49
+  s_461e3b31e91ca2::t_88f80227500640 69,72,74-75,77
+  s_461e3b31e91ca2::t_56634949e49b49 34,64
+  s_461e3b31e91ca2::t_a527c4b3544c8e 35
+  s_461e3b31e91ca2::t_3eb023b9bc6dbc 66
+  s_461e3b31e91ca2::t_698376e8893adc 3,6-7,12,22,28-29
+.idea/jsLibraryMappings.xml
+  s_461e3b31e91ca2::t_6c1d23f5b8afdb 1-6
+.idea/libraries/ts_external_references.xml
+  s_461e3b31e91ca2::t_5fa632bfba303e 1-18
+.idea/portfolio.iml
+  s_461e3b31e91ca2::t_da3a7e281ebf7f 7
+actions/send-email.ts
+  s_461e3b31e91ca2::t_81c6120bc69bab 3
+app/about/page.tsx
+  s_461e3b31e91ca2::t_6a3c328adf3e9f 1
+app/contact/page.tsx
+  s_461e3b31e91ca2::t_62b9d1791cd79f 1
+app/experience/page.tsx
+  s_461e3b31e91ca2::t_deb20686426e9c 1
+app/layout.tsx
+  s_461e3b31e91ca2::t_1ca4e1fc6eb04d 1,3-5,12,15
+app/page.tsx
+  s_461e3b31e91ca2::t_3b4af2eabac7be 2
+app/projects/[slug]/page.tsx
+  s_461e3b31e91ca2::t_29756a5bbc9954 1,3-5,8-11
+app/projects/page.tsx
+  s_461e3b31e91ca2::t_c761377f33b407 1
+app/template.tsx
+  s_461e3b31e91ca2::t_45887cb047f216 1-2
+components/code-block.tsx
+  s_461e3b31e91ca2::t_0c52837853fc49 1,12
+components/command-palette.tsx
+  s_461e3b31e91ca2::t_d6546df7a14509 3-8,21
+components/contact.tsx
+  s_461e3b31e91ca2::t_cbda7cd4f6fd6d 3-5,8-10
+components/education.tsx
+  s_461e3b31e91ca2::t_59d01f16db1773 1-2
+components/experience.tsx
+  s_461e3b31e91ca2::t_2e97c7387b6395 2,4-5,23,28
+components/header.tsx
+  s_461e3b31e91ca2::t_76a7667c1c1022 4-5,7-10,13
+components/home-hero.tsx
+  s_461e3b31e91ca2::t_ecc0001c21a563 3,6-9,11,22,50
+components/icons.tsx
+  s_461e3b31e91ca2::t_465340842e085e 1
+components/mobile-menu.tsx
+  s_461e3b31e91ca2::t_0c8862ec14cc4c 3,5-7,9-12
+components/projects.tsx
+  s_461e3b31e91ca2::t_d0118c300310cd 2,4-5
+components/providers.tsx
+  s_461e3b31e91ca2::t_730e6fdbae5ae2 3,5-6,8
+components/scroll-cue.tsx
+  s_461e3b31e91ca2::t_0960d502bd970e 3,5
+components/scroll-reset.tsx
+  s_461e3b31e91ca2::t_bab10db64f6cc2 3-4
+components/skills.tsx
+  s_461e3b31e91ca2::t_58e4d137cf0807 1
+components/theme-toggle.tsx
+  s_461e3b31e91ca2::t_9eaa5ed381d978 3-5,7-8
+components/ui/button.tsx
+  s_461e3b31e91ca2::t_7b97b2c0c6c74e 1-3
+components/ui/command.tsx
+  s_461e3b31e91ca2::t_470d081707370a 4-5,14-15
+components/ui/dialog.tsx
+  s_461e3b31e91ca2::t_68829db2c3c9ba 4-5,7-8,26,48
+components/ui/input-group.tsx
+  s_461e3b31e91ca2::t_93c3779a089e3c 4-5,13
+components/ui/sonner.tsx
+  s_461e3b31e91ca2::t_98ed25a423ae8e 3-6
+components/ui/tooltip.tsx
+  s_461e3b31e91ca2::t_aa13543fa5dc21 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c99e66b228dca922d09e3821ec77bc7510a65465",
+  "prompts": {},
+  "sessions": {
+    "s_461e3b31e91ca2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "585f9979-de69-47d6-9ffb-77981db567bb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
