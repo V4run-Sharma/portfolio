@@ -1,0 +1,21 @@
+components/home-explore.tsx
+  s_461e3b31e91ca2::t_8aaf1f487e356d 57
+components/header.tsx
+  s_461e3b31e91ca2::t_40fdc264baf87f 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "fab690d522d8bddb166a0fbd234308a7551cd661",
+  "prompts": {},
+  "sessions": {
+    "s_461e3b31e91ca2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "585f9979-de69-47d6-9ffb-77981db567bb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
