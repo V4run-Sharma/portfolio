@@ -1,0 +1,25 @@
+package.json
+  s_461e3b31e91ca2::t_88edf21cf5cc36 42-48
+components/home-explore.tsx
+  s_461e3b31e91ca2::t_3824a47f6b8363 59
+components/home-hero.tsx
+  s_461e3b31e91ca2::t_dc1091f1c822fc 27
+next.config.mjs
+  s_461e3b31e91ca2::t_88edf21cf5cc36 9-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "4c2ad7f4e805dfbbf974d660ffed3045d01b3e3d",
+  "prompts": {},
+  "sessions": {
+    "s_461e3b31e91ca2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "585f9979-de69-47d6-9ffb-77981db567bb",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "V4run-Sharma <sharmavarun.1912@gmail.com>"
+    }
+  }
+}
